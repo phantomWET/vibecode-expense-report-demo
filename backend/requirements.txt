@@ -1,3 +1,5 @@
-fastapi>=0.115,<1
+fastapi==0.165.1
+# OpenTelemetry 1.46 changed the logger signature used by this FastAPI release.
+opentelemetry-api==1.44.0
 uvicorn>=0.30,<1
 python-multipart>=0.0.22,<1
