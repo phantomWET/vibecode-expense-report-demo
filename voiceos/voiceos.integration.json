@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "com.vibecode.expense-report",
+  "version": "0.1.0",
+  "name": "Monthly Expense Report",
+  "summary": "Build a shareable monthly expense report from uploaded registers.",
+  "publisher": { "id": "vibecode", "name": "Vibecode Nights Team" },
+  "runtime": { "kind": "local-mcp", "command": "node", "args": ["server.js"] },
+  "permissions": [{ "kind": "network", "domains": ["127.0.0.1"] }],
+  "tools": [
+    {
+      "name": "inspect_expense_files",
+      "title": "Check uploaded expense files",
+      "description": "Check what expense registers are uploaded and how many rows they contain. Use when asked about the current uploads.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "build_monthly_expense_report",
+      "title": "Build monthly expense report",
+      "description": "Generate a new monthly expense report grouped by department and category. Use when asked to prepare, create, or regenerate an expense report for a month. The export never includes employee names or emails.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "month": { "type": "string", "description": "Calendar month in YYYY-MM format." },
+          "approved_only": { "type": "boolean", "description": "Exclude draft expenses. Defaults to true." }
+        },
+        "required": ["month"]
+      }
+    }
+  ]
+}

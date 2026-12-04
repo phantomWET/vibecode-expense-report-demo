@@ -1,0 +1,33 @@
+{
+  "files": [
+    {
+      "id": "f1",
+      "name": "sales.csv",
+      "row_count": 3
+    },
+    {
+      "id": "f2",
+      "name": "operations.csv",
+      "row_count": 2
+    }
+  ],
+  "report": {
+    "month": "2026-11",
+    "currency": "EUR",
+    "total": "240.00",
+    "included_rows": 3,
+    "excluded_draft_rows": 1,
+    "groups": [
+      {
+        "department": "Продажи",
+        "category": "Поездки",
+        "total": "200.00"
+      },
+      {
+        "department": "Операции",
+        "category": "Сервисы",
+        "total": "40.00"
+      }
+    ]
+  }
+}

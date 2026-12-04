@@ -1,0 +1,6 @@
+expense_date,department,category,amount,currency,status,employee_name,employee_email
+2026-11-01,Operations,Travel,60.10,EUR,approved,Casey Example,casey@example.test
+2026-11-14,Operations,Services,40.00,EUR,approved,Jordan Example,jordan@example.test
+2026-11-25,Operations,Services,159.90,EUR,approved,Casey Example,casey@example.test
+2026-11-29,Operations,Services,49.50,EUR,draft,Taylor Example,taylor@example.test
+2026-12-01,Operations,Services,30.00,EUR,approved,Jordan Example,jordan@example.test
