@@ -115,12 +115,19 @@ export default function Workspace({mock, paused = false}: {mock: boolean; paused
     </header>
     <div className="workspace">
       <section className="panel" aria-labelledby="registers">
-        <h2 id="registers">Реестры расходов</h2>
+        <div className="source-head">
+          <h2 id="registers">Реестры расходов</h2>
+          {state.files.length > 0 && <span className="source-count" aria-label={"Файлов: " + state.files.length}>{state.files.length}</span>}
+        </div>
         <form onSubmit={upload}>
-          <label htmlFor="files">Выберите CSV-файлы</label>
-          <input ref={input} id="files" type="file" accept=".csv,text/csv" multiple disabled={busy} onChange={event => {
-            setSelected(Array.from(event.target.files || [])); setError("");
-          }} />
+          <label className="file-picker" htmlFor="files">
+            <span>Выберите CSV-файлы</span>
+            <small id="file-format">Можно выбрать несколько реестров</small>
+            <input ref={input} id="files" type="file" accept=".csv,text/csv" multiple disabled={busy}
+              aria-label="Выберите CSV-файлы" aria-describedby="file-format" onChange={event => {
+                setSelected(Array.from(event.target.files || [])); setError("");
+              }} />
+          </label>
           {selected.length > 0 && <ul className="upload-queue" aria-label="Файлы к загрузке">
             {selected.map((file, index) => <li key={JSON.stringify([file.name, index])}>{file.name}</li>)}
           </ul>}
@@ -131,13 +138,13 @@ export default function Workspace({mock, paused = false}: {mock: boolean; paused
           {state.files.map(file => <li key={file.id}><span className="file-mark" aria-hidden="true">CSV</span><strong>{file.name}</strong><span>Строк: {file.row_count}</span></li>)}
         </ul> : <p className="hint">Загруженные файлы появятся здесь.</p>}
       </section>
-      <section className="panel" aria-labelledby="report-title">
+      <section className="panel output-panel" aria-labelledby="report-title">
         <div className="report-head"><h2 id="report-title">Месячный отчёт</h2>
           {report && report.groups.length > 0 && <button type="button" disabled={busy || connected === false} onClick={download}>Скачать CSV</button>}
         </div>
         <span className="sr-only" role="status">{report ? "Готов отчёт за " + month(report.month) : ""}</span>
         {report ? <div className="report-body" key={JSON.stringify(report)}>
-          <div className="totals"><div><p>{month(report.month)}</p><strong className="total">{amount(report.total)} {report.currency}</strong></div>
+          <div className="totals finance-summary"><div><p>{month(report.month)}</p><strong className="total"><span>{amount(report.total)}</span>{report.currency && <small>{report.currency}</small>}</strong></div>
           <dl><div><dt>Включено строк</dt><dd>{report.included_rows}</dd></div><div className="drafts"><dt>Исключено черновиков</dt><dd>{report.excluded_draft_rows}</dd></div></dl></div>
           {report.groups.length ? <div className="table-wrap" role="region" aria-label="Расходы по отделам и категориям" tabIndex={0}><table>
             <thead><tr><th scope="col">Отдел</th><th scope="col">Категория</th><th scope="col">Сумма</th></tr></thead>
