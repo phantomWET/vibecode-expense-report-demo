@@ -18,7 +18,7 @@ async function checked(response: Response) {
   throw new Error(body?.error?.message || "Сервер не смог выполнить запрос.");
 }
 
-export default function Workspace({mock}: {mock: boolean}) {
+export default function Workspace({mock, paused = false}: {mock: boolean; paused?: boolean}) {
   const [state, setState] = useState<State>(mock ? {files: fixture.files, report: null} : {files: [], report: null});
   const [selected, setSelected] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
@@ -29,7 +29,7 @@ export default function Workspace({mock}: {mock: boolean}) {
   const revision = useRef(0);
 
   useEffect(() => {
-    if (mock) return;
+    if (mock || paused) return;
     let active = true;
     let timer: ReturnType<typeof setTimeout>;
     let controller: AbortController | undefined;
@@ -54,7 +54,7 @@ export default function Workspace({mock}: {mock: boolean}) {
     }
     void poll();
     return () => { active = false; clearTimeout(timer); controller?.abort(); };
-  }, [mock]);
+  }, [mock, paused]);
 
   async function upload(event: FormEvent) {
     event.preventDefault();
@@ -109,8 +109,8 @@ export default function Workspace({mock}: {mock: boolean}) {
   const report = state.report;
   return <main>
     <header className="hero">
-      <div><h1>Отчёт по расходам</h1><p>Загрузите реестры и попросите VoiceOS собрать отчёт за месяц.</p></div>
-      <span className="status" role="status">{mock ? "Тестовые данные" : connected === null ? "Подключаемся…" : connected ? "API подключён" : "Нет связи с API"}</span>
+      <div><span className="brand">Финансы / VoiceOS</span><h1>Отчёт по расходам</h1><p>Загрузите реестры и попросите VoiceOS собрать отчёт за месяц.</p></div>
+      <span className="status" role="status" data-state={connected === false ? "offline" : "ready"}>{mock ? "Тестовые данные" : connected === null ? "Подключаемся…" : connected ? "API подключён" : "Нет связи с API"}</span>
     </header>
     <div className="workspace">
       <section className="panel" aria-labelledby="registers">
@@ -124,7 +124,7 @@ export default function Workspace({mock}: {mock: boolean}) {
         </form>
         {error && <p className="error" role="alert">{error}</p>}
         {state.files.length ? <ul className="files" aria-label="Загруженные реестры">
-          {state.files.map(file => <li key={file.id}><strong>{file.name}</strong><span>Строк: {file.row_count}</span></li>)}
+          {state.files.map(file => <li key={file.id}><span className="file-mark" aria-hidden="true">CSV</span><strong>{file.name}</strong><span>Строк: {file.row_count}</span></li>)}
         </ul> : <p className="hint">Загруженные файлы появятся здесь.</p>}
       </section>
       <section className="panel" aria-labelledby="report-title">
@@ -132,14 +132,14 @@ export default function Workspace({mock}: {mock: boolean}) {
           {report && <button type="button" disabled={busy || connected === false} onClick={download}>Скачать CSV</button>}
         </div>
         <span className="sr-only" role="status">{report ? "Готов отчёт за " + month(report.month) : ""}</span>
-        {report ? <>
+        {report ? <div className="report-body" key={JSON.stringify(report)}>
           <div className="totals"><div><p>{month(report.month)}</p><strong className="total">{amount(report.total)} {report.currency}</strong></div>
           <dl><div><dt>Включено строк</dt><dd>{report.included_rows}</dd></div><div className="drafts"><dt>Исключено черновиков</dt><dd>{report.excluded_draft_rows}</dd></div></dl></div>
           {report.groups.length ? <div className="table-wrap"><table>
             <thead><tr><th scope="col">Отдел</th><th scope="col">Категория</th><th scope="col">Сумма</th></tr></thead>
             <tbody>{report.groups.map(group => <tr key={JSON.stringify([group.department, group.category])}><td>{group.department}</td><td>{group.category}</td><td>{amount(group.total)} {report.currency}</td></tr>)}</tbody>
           </table></div> : <p>За этот месяц нет расходов, подходящих под условия отчёта.</p>}
-        </> : <div className="waiting">
+        </div> : <div className="waiting" aria-busy={busy}>
           <strong>{busy ? "Загружаем реестры…" : state.files.length ? "Ожидаем команду VoiceOS" : "Загрузите реестры, чтобы начать"}</strong>
           {state.files.length > 0 && !busy && <p>«Собери отчёт за ноябрь 2026 года. Только утверждённые расходы, по отделам и категориям, без имён и почты».</p>}
           {mock && !busy && <button type="button" onClick={() => setState(previous => ({...previous, report: fixture.report}))}>Показать пример отчёта</button>}

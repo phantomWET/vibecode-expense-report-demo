@@ -1,4 +1,4 @@
-import Workspace from "./workspace";
+import RoleDemo from "./role-demo";
 export default function Page() {
-  return <Workspace mock={process.env.USE_MOCKS === "true"} />;
+  return <RoleDemo mock={process.env.USE_MOCKS === "true"} />;
 }
