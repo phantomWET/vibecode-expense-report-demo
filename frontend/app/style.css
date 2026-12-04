@@ -24,8 +24,7 @@ body {
 main { max-width: 1280px; margin: auto; padding: 48px 24px }
 .hero, .report-head, .totals { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap }
 .hero { position: relative; margin-bottom: 24px; padding: 20px 0 24px; border-bottom: 1px solid var(--line) }
-.brand { display: inline-flex; gap: 8px; align-items: center; margin-bottom: 12px; color: var(--light); font-size: .78rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase }
-.brand::before, .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 12px var(--orange) }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 12px var(--orange) }
 h1, h2, p { margin: 0 }
 h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 680; line-height: 1.05; letter-spacing: -.05em; margin-bottom: 12px }
 h2 { font-size: clamp(19px, 2.4vw, 24px); letter-spacing: -.025em }
@@ -38,12 +37,12 @@ h2 { font-size: clamp(19px, 2.4vw, 24px); letter-spacing: -.025em }
   border: 1px solid var(--line);
   background: linear-gradient(147deg, rgb(249 249 249 / .075), transparent 36%), rgb(29 29 29 / .72);
   box-shadow: inset 0 1px rgb(249 249 249 / .11), 0 20px 48px rgb(0 0 0 / .38);
-  animation: lift-in 400ms cubic-bezier(.2,.8,.2,1) both;
+
 }
 @supports (backdrop-filter: blur(1px)) {
   .panel { background-color: var(--glass); backdrop-filter: blur(24px) saturate(135%) }
 }
-.panel + .panel { animation-delay: 80ms }
+
 .report-head > button { margin-left: auto }
 form { display: grid; gap: 12px; margin: 20px 0 }
 label { font-weight: 600 }
@@ -104,13 +103,37 @@ th:last-child, td:last-child { text-align: right; white-space: nowrap }
   button:hover:not(:disabled), button:active:not(:disabled) { transform: none }
 }
 
-.role-bar {
-  max-width: 1280px; margin: auto; padding: 16px 24px 0;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+.role-bar { max-width: 1280px; margin: auto; padding: 24px 24px 0 }
+.role-selector { margin: 0; padding: 0; min-width: 0; border: 0 }
+.role-selector legend { margin-bottom: 8px; padding: 0; color: var(--muted); font-size: .85rem }
+.role-options { display: flex; flex-wrap: wrap; gap: 8px }
+.role-options label { position: relative; display: inline-flex }
+.role-options input {
+  position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
 }
-.role-bar label { color: var(--light); font-size: .85rem }
-.role-bar select {
-  max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px;
-  background: #333; color: var(--text); font: inherit;
+.role-options span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px;
+  color: var(--muted); background: var(--glass); border: 1px solid var(--line); border-radius: 12px;
+  font-size: .875rem;
 }
-@media (max-width: 760px) { .role-bar { padding-inline: 12px } }
+.role-options input:hover + span { color: var(--text); border-color: var(--muted) }
+.role-options input:checked + span { color: var(--text); border-color: var(--hot); background: rgb(232 80 2 / .16) }
+.role-options input:focus-visible + span { outline: 2px solid var(--hot); outline-offset: 3px }
+.role-bar ~ div > main, .role-bar ~ main { padding-top: 20px }
+.waiting blockquote { margin: 0; font-size: 1.08rem; line-height: 1.45 }
+::selection { color: var(--bg); background: var(--hot) }
+@media (max-width: 760px) {
+  .role-bar { padding-inline: 12px }
+  .role-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .role-options span { width: 100% }
+}
+
+.upload-queue {
+  margin: 0; padding: 8px 12px; list-style: none; background: rgb(0 0 0 / .24);
+  border: 1px solid var(--line); border-radius: 12px; color: var(--text); overflow-wrap: anywhere;
+}
+.upload-queue li + li { margin-top: 4px }
+.group-amount { font-weight: 650 }
+.group-meter { display: block; width: clamp(68px, 12vw, 128px); margin: 4px 0 0 auto; height: 4px; background: var(--line); border-radius: 999px }
+.group-meter i { display: block; height: 100%; background: var(--hot); border-radius: inherit }
+.table-wrap:focus-visible { outline-offset: -2px }

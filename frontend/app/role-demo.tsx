@@ -9,16 +9,21 @@ export default function RoleDemo({mock}: {mock: boolean}) {
   const scenario = scenarios[role];
 
   return <>
-    <nav className="role-bar" aria-label="Роли для презентации">
-      <label htmlFor="demo-role">Роль на демо</label>
-      <select id="demo-role" value={role} onChange={event => {
-        setRole(Number(event.target.value));
-        setResult(false);
-      }}>
-        <option value={-1}>Бухгалтер · месячный отчёт</option>
-        {scenarios.map((item, index) => <option key={item.role} value={index}>{item.role}</option>)}
-      </select>
-    </nav>
+    <div className="role-bar">
+      <fieldset className="role-selector">
+        <legend>Сценарии VoiceOS</legend>
+        <div className="role-options">
+          {["Бухгалтер", ...scenarios.map(item => item.role)].map((name, index) => (
+            <label key={name}>
+              <input type="radio" name="presentation-role" value={index - 1}
+                checked={role === index - 1}
+                onChange={() => { setRole(index - 1); setResult(false); }} />
+              <span>{name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
     <div hidden={!!scenario}><Workspace mock={mock} paused={!!scenario} /></div>
     {scenario && <main key={scenario.role}>
       <header className="hero">
@@ -29,7 +34,7 @@ export default function RoleDemo({mock}: {mock: boolean}) {
         <section className="panel" aria-labelledby="role-command">
           <h2 id="role-command">Пример команды</h2>
           <div className="waiting">
-            <p>«{scenario.command}»</p>
+            <blockquote>«{scenario.command}»</blockquote>
             <button type="button" onClick={() => setResult(true)} disabled={result}>Показать пример ответа</button>
           </div>
         </section>

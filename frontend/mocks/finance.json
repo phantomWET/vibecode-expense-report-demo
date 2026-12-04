@@ -1,33 +1,43 @@
 {
   "files": [
     {
-      "id": "f1",
-      "name": "sales.csv",
-      "row_count": 3
+      "row_count": 5,
+      "id": "sales-expenses.csv",
+      "name": "sales-expenses.csv"
     },
     {
-      "id": "f2",
-      "name": "operations.csv",
-      "row_count": 2
+      "row_count": 5,
+      "id": "operations-expenses.csv",
+      "name": "operations-expenses.csv"
     }
   ],
   "report": {
     "month": "2026-11",
-    "currency": "EUR",
-    "total": "240.00",
-    "included_rows": 3,
-    "excluded_draft_rows": 1,
     "groups": [
       {
-        "department": "Продажи",
-        "category": "Поездки",
-        "total": "200.00"
+        "category": "Services",
+        "total": "199.90",
+        "department": "Operations"
       },
       {
-        "department": "Операции",
-        "category": "Сервисы",
-        "total": "40.00"
+        "category": "Travel",
+        "total": "60.10",
+        "department": "Operations"
+      },
+      {
+        "category": "Software",
+        "total": "39.75",
+        "department": "Sales"
+      },
+      {
+        "category": "Travel",
+        "total": "200.25",
+        "department": "Sales"
       }
-    ]
+    ],
+    "excluded_draft_rows": 2,
+    "currency": "EUR",
+    "included_rows": 6,
+    "total": "500.00"
   }
 }
